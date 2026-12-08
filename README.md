@@ -67,7 +67,26 @@ CST1510_CW2/
 
 ## Testing
 
-`pytest` is listed in `requirements.txt`, but this repository does not currently include a project test suite. The automated tests required by the coursework still need to be added and run before the testing requirement is complete.
+Run the automated tests from the project folder with:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+The tests use a separate temporary SQLite database, so they do not change the app's real database. They cover:
+
+1. Creating an `EarthquakeRecord` object and storing its form values.
+2. Returning a separate dictionary copy from `to_dict()`.
+3. Adding an earthquake record to SQLite.
+4. Finding a record with a partial place-name search.
+5. Updating a selected record.
+6. Deleting one selected record while leaving another in place.
+7. Hashing passwords and checking correct and incorrect passwords.
+8. Rejecting a password shorter than eight characters.
+9. Trimming a username and saving a hashed password at registration.
+10. Rejecting a duplicate username, including a different letter case.
+11. Allowing login with the correct password.
+12. Rejecting login with the wrong password.
 
 ## Deployment
 
