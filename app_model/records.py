@@ -6,6 +6,18 @@ import pandas as pd
 TABLE = "records"
 
 
+class EarthquakeRecord:
+    """Keep one earthquake's values together as a record object."""
+
+    def __init__(self, values):
+        """Save the record values supplied by the Manage form."""
+        self.values = dict(values)
+
+    def to_dict(self):
+        """Return the values in the format used by the database function."""
+        return self.values.copy()
+
+
 def load_csv(conn, csv_path):
     """Copy a CSV into the records table and return its row count."""
     df = pd.read_csv(csv_path)
@@ -45,8 +57,9 @@ def search_records(conn, column, text):
     return pd.read_sql(sql, conn, params=(f"%{text}%",))
 
 
-def add_record(conn, values):
-    """Insert one record from a dictionary of column names and values."""
+def add_record(conn, record):
+    """Insert one EarthquakeRecord into the records table."""
+    values = record.to_dict()
     if not values:
         raise ValueError("Enter at least one value.")
     for column in values:

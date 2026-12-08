@@ -4,7 +4,14 @@ import pandas as pd
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
+from app_model.records import (
+    EarthquakeRecord,
+    add_record,
+    delete_record,
+    get_all_records,
+    get_columns,
+    update_record,
+)
 from app_model.session import require_login
 
 st.set_page_config(page_title="Manage", layout="wide")
@@ -33,7 +40,8 @@ with add_tab:
             else:
                 values[column] = st.text_input(column, key=f"add_{column}")
         if st.form_submit_button("Add row"):
-            add_record(conn, values)
+            record = EarthquakeRecord(values)
+            add_record(conn, record)
             st.success("Row added.")
 
 with edit_tab:
